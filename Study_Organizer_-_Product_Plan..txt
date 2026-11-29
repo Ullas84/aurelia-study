@@ -1,0 +1,109 @@
+STUDY ORGANIZER
+Product Plan
+
+PRODUCT VISION
+
+Create a polished, portrait-first Android study organizer that helps students plan their studies, keep learning materials organized, and make steady progress toward exams and personal goals. The app should feel calm, practical, and encouraging. It should motivate students with honest information and useful next steps, never shame them for missed work or lower-energy days.
+
+The first version should work offline and require no account or login. A student's study records and imported materials should be stored locally on their device. Student data must be handled carefully, with clear safeguards against accidental loss.
+
+CORE EXPERIENCE
+
+1. TODAY DASHBOARD
+
+The Today screen should give the student a useful, at-a-glance view of what matters now. It should include:
+- The nearest exam or fixed deadline, with an honest countdown.
+- Upcoming work and relevant dates.
+- A clear suggestion for the next useful study action.
+- A focus timer that can be started, paused, and reset.
+- A daily study check-in.
+
+The dashboard should encourage action without using guilt, punishment, or shaming language. Countdown and progress displays should be accurate and understandable.
+
+2. SUBJECTS, FOLDERS, TAGS, AND STUDY MATERIALS
+
+Students should be able to create and manage their own subjects, folders, tags, and study resources. Organization should be flexible enough to reflect different courses and personal study habits. Resources should be easy to identify by subject, folder, tags, and resource type.
+
+3. PRIVATE RESOURCE LIBRARY AND SAFE FILE IMPORT
+
+The app should provide a personal library for study documents and resources. Students must be able to choose documents from their phone's internal storage using the system's native document picker. Importing must copy a selected file into the app's private storage; it must never move, delete, overwrite, or otherwise alter the original source file.
+
+The library should support student-created folders and make each resource's subject, tags, and type clear. Resource metadata should be stored locally and associated with a stable identity and a path inside the app's managed storage. Students should be able to safely rename or reorganize items within the app-managed library. File operations should be designed to avoid mismatches or data loss if an operation fails.
+
+Students should be asked before deleting a resource. Prefer moving deleted items into a recoverable trash or archive before permanent removal. The app should provide a practical way to export or back up data and a path to restore it. It should clearly explain that files kept only in the app's private storage may be removed when the app is uninstalled unless the student first exports or backs them up.
+
+Students should be able to open and view imported PDFs within the app.
+
+4. EXAMS, FIXED DATES, AND PERSONAL FINISH-WITHIN GOALS
+
+Students should be able to record exam dates and other fixed deadlines. They should also be able to create personal goals to finish something within a chosen duration or by a target date. A goal may optionally be associated with a subject and priority.
+
+Goals should support milestones and a progress counter. Students should be able to see remaining days and a suggested pace that helps them understand what steady progress could look like. These estimates should be supportive and transparent rather than punitive.
+
+5. CALENDAR
+
+Provide a calendar view that includes fixed dates, exams, deadlines, and target dates for personal goals, helping students see their study commitments over time.
+
+6. FOCUS TIMER AND COMPLETED SESSIONS
+
+Provide a customizable Pomodoro-style focus and break timer. Students should be able to start, pause, and reset it, and optionally associate a focus session with a subject. The app should record completed sessions so the student can review their focused study time.
+
+7. DAILY STUDY CHECK-INS
+
+Each day, students may record one of exactly these four check-in choices:
+- Full
+- Medium
+- Low (for example, one or two subjects)
+- F-tier (barely studied or nearly one book)
+
+The student may add an optional note. A day without a check-in must remain blank; it must not be treated as a zero, failure, or reason for punishment. The app should present all four choices neutrally and without judgment.
+
+8. WEEKLY FOCUS AND DISCIPLINE SUMMARIES
+
+Provide a weekly summary that helps students reflect on their study habits and progress. It should show:
+- The distribution of Full, Medium, Low, and F-tier check-ins.
+- Missed check-in days separately from recorded check-ins; missed days are blank, not zero.
+- Total focus time and completed focus sessions.
+- Progress organized by subject.
+- A reflection prompt and a practical suggested action for the coming week.
+
+The summary should help students notice patterns and choose a helpful next step, not rank or shame them.
+
+9. FLASHCARDS AND REVIEW QUEUE
+
+Students should be able to create and edit flashcards organized by subject. The app should maintain a review queue and let students rate each review using exactly these choices: Again, Hard, Good, and Easy. Flashcards, ratings, and review progress should be saved locally.
+
+10. PDF VIEWING, ANNOTATION, AND NOTES
+
+Students should be able to view imported PDFs in the app and create annotations and notes linked to particular pages. The app should accurately describe what PDF functionality is available. Full editing of PDF text or reflowing PDF content is not required for the first release; the app must not imply that these capabilities exist if they have not been implemented.
+
+DATA, PRIVACY, AND RELIABILITY
+
+- The first release should operate offline and should not require an account or login.
+- Study information and resource metadata should persist locally in a SQLite database.
+- Imported files should live in the app's private storage, with metadata linked through stable IDs and app-relative paths.
+- Selecting a source file must never alter or remove the original; import means copying it into the app.
+- File and metadata operations should be resilient and should avoid losing data or leaving records pointing to missing files.
+- Destructive actions should be clear, confirmed, and preferably recoverable.
+- Provide understandable export/backup and restore behavior.
+- Explain the uninstall risk for app-private files and encourage export or backup before uninstalling.
+- Do not request broad external-storage access when the system document picker can provide scoped access.
+
+DESIGN AND ACCESSIBILITY
+
+The app should use a modern, calm academic editorial style, designed first for portrait phone screens and comfortable one-handed use. Its interface should be clear, accessible, and easy to navigate. Organization and study tools should feel cohesive, not crowded. The visual language should communicate focus, reassurance, and progress while keeping dates, labels, and actions easy to understand.
+
+FIRST-RELEASE PRIORITIES
+
+Prioritize a dependable local foundation and the core daily study workflow:
+1. Today dashboard, deadlines, and goals.
+2. Local persistence for study data.
+3. Safe import into the private resource library, with clear organization and PDF viewing.
+4. Focus timer and completed-session tracking.
+5. Daily check-ins and weekly summaries.
+6. Flashcards, review queue, and page-linked PDF notes and annotations.
+7. Clear export/backup and restore behavior, with honest communication about what happens on uninstall.
+
+DELIVERABLE
+
+The intended deliverable is an installable Android APK for the completed study organizer app. A build artifact should only be described as available once an actual Android APK build has succeeded.
