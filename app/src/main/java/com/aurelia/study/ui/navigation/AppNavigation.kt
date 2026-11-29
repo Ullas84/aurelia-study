@@ -13,6 +13,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.aurelia.study.ui.common.PlaceholderScreen
+import com.aurelia.study.ui.library.LibraryScreen
 import com.aurelia.study.ui.profiles.ProfilesScreen
 import com.aurelia.study.ui.settings.SettingsScreen
 import com.aurelia.study.ui.settings.ThemePickerScreen
@@ -50,10 +51,7 @@ fun AppNavigation() {
                 PlaceholderScreen("Subjects", "Subjects, folders, tags and resources will live here.")
             }
             composable("library") {
-                PlaceholderScreen(
-                    "Library",
-                    "Your connected workspace folder and imported PDFs will live here.",
-                )
+                LibraryScreen()
             }
             composable("calendar") {
                 PlaceholderScreen("Calendar", "Exams, deadlines and goal target dates will live here.")

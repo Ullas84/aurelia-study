@@ -120,6 +120,32 @@ class WorkspaceManager(private val context: Context) {
         return temp.renameTo(name)
     }
 
+    /** Moves a workspace file into trash by copying it, then deleting the original. */
+    fun moveToTrash(root: DocumentFile, relativePath: String): Boolean {
+        val (directory, name) = resolveParent(root, relativePath) ?: return false
+        val source = directory.findFile(name) ?: return false
+        val trash = root.findFile(DIR_TRASH) ?: root.createDirectory(DIR_TRASH) ?: return false
+        if (trash.findFile(name) != null) return false
+
+        val target = trash.createFile("application/pdf", name) ?: return false
+        val copied = try {
+            context.contentResolver.openInputStream(source.uri)?.let { input ->
+                context.contentResolver.openOutputStream(target.uri)?.let { output ->
+                    input.use { from -> output.use { to -> from.copyTo(to) } }
+                    true
+                }
+            } ?: false
+        } catch (e: Exception) {
+            false
+        }
+
+        if (!copied) {
+            target.delete()
+            return false
+        }
+        return source.delete()
+    }
+
     /** Copies a picked document into the workspace. The source is never modified. */
     fun copyFileIntoWorkspace(
         root: DocumentFile,

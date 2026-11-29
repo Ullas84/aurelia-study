@@ -25,6 +25,9 @@ interface ResourceDao {
     @Upsert
     suspend fun upsert(resource: ResourceEntity)
 
+    @androidx.room.Query("DELETE FROM resources")
+    suspend fun clear()
+
     @androidx.room.Query("DELETE FROM resources WHERE id = :id")
     suspend fun delete(id: String)
 }
