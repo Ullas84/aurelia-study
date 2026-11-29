@@ -3,7 +3,10 @@ package com.aurelia.study.data.workspace
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import androidx.documentfile.provider.DocumentFile
+import java.io.File
+import java.io.FileOutputStream
 
 /**
  * All access to the student-chosen workspace goes through here. The app never
@@ -118,6 +121,37 @@ class WorkspaceManager(private val context: Context) {
 
         directory.findFile(name)?.delete()
         return temp.renameTo(name)
+    }
+
+    /** Opens a workspace PDF for PdfRenderer. Providers that cannot supply a
+     * seekable descriptor will fail when PdfRenderer is constructed; callers
+     * then fall back to [copyToCache]. */
+    fun openPdf(root: DocumentFile, relativePath: String): ParcelFileDescriptor? {
+        val (directory, name) = resolveParent(root, relativePath) ?: return null
+        val file = directory.findFile(name) ?: return null
+        return try {
+            context.contentResolver.openFileDescriptor(file.uri, "r")
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    /** Disposable render cache for providers that do not support direct descriptors. */
+    fun copyToCache(root: DocumentFile, relativePath: String, cacheName: String): File? {
+        val (directory, name) = resolveParent(root, relativePath) ?: return null
+        val file = directory.findFile(name) ?: return null
+        val target = File(context.cacheDir, cacheName)
+        val copied = try {
+            context.contentResolver.openInputStream(file.uri)?.let { input ->
+                FileOutputStream(target).use { output ->
+                    input.use { from -> from.copyTo(output) }
+                }
+                true
+            } ?: false
+        } catch (e: Exception) {
+            false
+        }
+        return if (copied) target else null
     }
 
     /** Moves a workspace file into trash by copying it, then deleting the original. */

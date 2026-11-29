@@ -14,6 +14,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.aurelia.study.ui.common.PlaceholderScreen
 import com.aurelia.study.ui.library.LibraryScreen
+import com.aurelia.study.ui.pdf.PdfViewerScreen
 import com.aurelia.study.ui.profiles.ProfilesScreen
 import com.aurelia.study.ui.settings.SettingsScreen
 import com.aurelia.study.ui.settings.ThemePickerScreen
@@ -51,7 +52,15 @@ fun AppNavigation() {
                 PlaceholderScreen("Subjects", "Subjects, folders, tags and resources will live here.")
             }
             composable("library") {
-                LibraryScreen()
+                LibraryScreen(
+                    onOpenResource = { id -> navController.navigate("pdf/$id") },
+                )
+            }
+            composable("pdf/{resourceId}") { entry ->
+                PdfViewerScreen(
+                    resourceId = entry.arguments?.getString("resourceId").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
             }
             composable("calendar") {
                 PlaceholderScreen("Calendar", "Exams, deadlines and goal target dates will live here.")

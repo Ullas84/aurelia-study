@@ -5,6 +5,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,6 +24,7 @@ import org.koin.androidx.compose.koinViewModel
 /** Workspace browser and safe document import. */
 @Composable
 fun LibraryScreen(
+    onOpenResource: (String) -> Unit,
     viewModel: LibraryViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
@@ -122,6 +124,7 @@ fun LibraryScreen(
                 items(items = entries, key = { it.id }) { entry ->
                     ResourceCard(
                         entry = entry,
+                        onOpen = { onOpenResource(entry.id) },
                         onRename = {
                             renamingId = entry.id
                             draftName = entry.displayName
@@ -163,12 +166,14 @@ fun LibraryScreen(
 @Composable
 private fun ResourceCard(
     entry: ResourceEntry,
+    onOpen: () -> Unit,
     onRename: () -> Unit,
     onTrash: () -> Unit,
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable(onClick = onOpen)
             .border(
                 1.dp,
                 MaterialTheme.colorScheme.outlineVariant,

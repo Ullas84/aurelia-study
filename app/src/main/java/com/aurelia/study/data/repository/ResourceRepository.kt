@@ -70,6 +70,9 @@ class ResourceRepository(
             entry
         }
 
+    suspend fun find(id: String): ResourceEntry? =
+        activeRoot()?.let { root -> readIndex(root).resources.firstOrNull { it.id == id } }
+
     suspend fun renameResource(id: String, newName: String) {
         if (newName.isBlank()) return
         val root = activeRoot() ?: return

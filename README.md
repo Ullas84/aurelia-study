@@ -2,7 +2,7 @@
 
 A calm, offline-first Android study organizer for planning study, organizing materials, and making steady progress toward exams and personal goals.
 
-> **Status:** The Gradle project, theme system, navigation shell, workspace/SAF layer and Room cache are scaffolded. Profiles with SAF folder connection and the library with copy-only import are implemented; other feature screens are still placeholders. **No APK build is available** yet — a build will only be announced after an actual successful build.
+> **Status:** The Gradle project, theme system, navigation shell, workspace/SAF layer and Room cache are scaffolded. Profiles, library with copy-only import, and the PDF annotation spike (view, highlight, pen, sticky notes, sidecar readback) are implemented; other feature screens are still placeholders. **No APK build is available** yet — a build will only be announced after an actual successful build.
 
 ## What it aims to do
 
