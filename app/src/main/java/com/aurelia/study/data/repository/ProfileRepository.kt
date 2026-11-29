@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.util.UUID
 
@@ -154,7 +155,12 @@ class ProfileRepository(
             val remaining = decodeList(preferences[profilesKey]).filter { it.id != id }
             preferences[profilesKey] = json.encodeToString(remaining)
             if (preferences[activeKey] == id) {
-                preferences[activeKey] = remaining.firstOrNull()?.id
+                val nextId = remaining.firstOrNull()?.id
+                if (nextId == null) {
+                    preferences.remove(activeKey)
+                } else {
+                    preferences[activeKey] = nextId
+                }
             }
         }
     }

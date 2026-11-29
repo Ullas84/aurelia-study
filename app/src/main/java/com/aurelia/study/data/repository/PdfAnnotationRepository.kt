@@ -5,6 +5,7 @@ import androidx.documentfile.provider.DocumentFile
 import com.aurelia.study.data.workspace.WorkspaceManager
 import com.aurelia.study.domain.model.AnnotationsFile
 import kotlinx.coroutines.flow.first
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 /** Reads and writes files/<uuid>.annotations.json inside the workspace. */
