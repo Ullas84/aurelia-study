@@ -13,6 +13,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.aurelia.study.ui.common.PlaceholderScreen
+import com.aurelia.study.ui.profiles.ProfilesScreen
 import com.aurelia.study.ui.settings.SettingsScreen
 import com.aurelia.study.ui.settings.ThemePickerScreen
 
@@ -67,7 +68,7 @@ fun AppNavigation() {
                 ThemePickerScreen(onBack = { navController.popBackStack() })
             }
             composable("profiles") {
-                PlaceholderScreen("Profiles", "Create profiles and connect a folder to each one.")
+                ProfilesScreen()
             }
             composable("weekly") {
                 PlaceholderScreen("Weekly summary", "Check-ins, focus time and subject progress.")
