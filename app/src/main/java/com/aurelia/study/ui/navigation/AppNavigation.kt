@@ -1,0 +1,106 @@
+package com.aurelia.study.ui.navigation
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.aurelia.study.ui.common.PlaceholderScreen
+import com.aurelia.study.ui.settings.SettingsScreen
+import com.aurelia.study.ui.settings.ThemePickerScreen
+
+private data class BottomItem(val route: String, val label: String)
+
+private val bottomItems = listOf(
+    BottomItem("today", "Today"),
+    BottomItem("library", "Library"),
+    BottomItem("calendar", "Calendar"),
+    BottomItem("focus", "Focus"),
+    BottomItem("settings", "Settings"),
+)
+
+@Composable
+fun AppNavigation() {
+    val navController = rememberNavController()
+
+    Scaffold(
+        bottomBar = { AppBottomBar(navController) },
+        containerColor = MaterialTheme.colorScheme.background,
+    ) { paddingValues ->
+        NavHost(
+            navController = navController,
+            startDestination = "today",
+            modifier = Modifier.padding(paddingValues),
+        ) {
+            composable("today") {
+                PlaceholderScreen(
+                    "Today",
+                    "Dashboard, deadline countdown, next action, timer and daily check-in will live here.",
+                )
+            }
+            composable("subjects") {
+                PlaceholderScreen("Subjects", "Subjects, folders, tags and resources will live here.")
+            }
+            composable("library") {
+                PlaceholderScreen(
+                    "Library",
+                    "Your connected workspace folder and imported PDFs will live here.",
+                )
+            }
+            composable("calendar") {
+                PlaceholderScreen("Calendar", "Exams, deadlines and goal target dates will live here.")
+            }
+            composable("focus") {
+                PlaceholderScreen("Focus", "Pomodoro timer and completed sessions will live here.")
+            }
+            composable("settings") {
+                SettingsScreen(onNavigate = { route -> navController.navigate(route) })
+            }
+            composable("theme_picker") {
+                ThemePickerScreen(onBack = { navController.popBackStack() })
+            }
+            composable("profiles") {
+                PlaceholderScreen("Profiles", "Create profiles and connect a folder to each one.")
+            }
+            composable("weekly") {
+                PlaceholderScreen("Weekly summary", "Check-ins, focus time and subject progress.")
+            }
+            composable("flashcards") {
+                PlaceholderScreen("Flashcards", "Cards and the Again / Hard / Good / Easy review queue.")
+            }
+            composable("backup") {
+                PlaceholderScreen("Backup & restore", "Copy your workspace folder to back everything up.")
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppBottomBar(navController: NavHostController) {
+    NavigationBar(
+        containerColor = MaterialTheme.colorScheme.surface,
+    ) {
+        bottomItems.forEach { item ->
+            val selected = navController.currentBackStackEntry?.destination?.route == item.route
+            NavigationBarItem(
+                selected = selected,
+                onClick = {
+                    navController.navigate(item.route) {
+                        popUpTo("today") { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                icon = { Text(item.label.first().toString()) },
+                label = { Text(item.label) },
+            )
+        }
+    }
+}

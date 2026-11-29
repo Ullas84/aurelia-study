@@ -2,7 +2,7 @@
 
 A calm, offline-first Android study organizer for planning study, organizing materials, and making steady progress toward exams and personal goals.
 
-> **Status:** Design and architecture are documented. The Android app is not implemented yet, and **no APK build is available**. A build will only be announced after an actual successful build.
+> **Status:** The Gradle project, theme system, navigation shell, workspace/SAF layer and Room cache are scaffolded. Feature screens are still placeholders. **No APK build is available** yet — a build will only be announced after an actual successful build.
 
 ## What it aims to do
 
@@ -41,14 +41,22 @@ Full details are in [ARCHITECTURE.md](ARCHITECTURE.md). The original product bri
 .
 ├── README.md                              # this file
 ├── ARCHITECTURE.md                        # full technical architecture
-└── Study_Organizer_-_Product_Plan..txt    # product brief
+├── THEMES.md                              # the ten built-in palettes and their sources
+├── Study_Organizer_-_Product_Plan..txt    # product brief
+├── gradle/                                # Gradle wrapper and version catalog
+└── app/src/main/java/com/aurelia/study/
+    ├── theme/                             # ten palettes, DataStore, theme composable
+    ├── ui/                                # navigation, settings and theme picker
+    ├── domain/model/                      # serialisable workspace models
+    ├── data/workspace/                    # SAF folder access and safe file writes
+    └── data/cache/                        # Room cache
 ```
 
-The Android application module will be added here as implementation begins.
+Feature screens are intentionally placeholders until their implementations land.
 
 ## Building
 
-Once the app module is added, open the project in Android Studio and run:
+Open the project in Android Studio (or use the bundled Gradle wrapper) and run:
 
 ```bash
 ./gradlew assembleRelease
