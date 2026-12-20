@@ -44,7 +44,7 @@ fun LibraryScreen(
         }
     }
 
-    LaunchedEffect(active?.id) {
+    LaunchedEffect(active?.id, active?.lastConnectedAt) {
         viewModel.refresh()
     }
 

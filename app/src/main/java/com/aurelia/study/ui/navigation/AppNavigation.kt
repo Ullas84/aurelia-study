@@ -7,17 +7,21 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.aurelia.study.ui.common.PlaceholderScreen
+import com.aurelia.study.ui.deadlines.DeadlinesScreen
 import com.aurelia.study.ui.library.LibraryScreen
 import com.aurelia.study.ui.pdf.PdfViewerScreen
 import com.aurelia.study.ui.profiles.ProfilesScreen
 import com.aurelia.study.ui.settings.SettingsScreen
 import com.aurelia.study.ui.settings.ThemePickerScreen
+import com.aurelia.study.ui.today.TodayScreen
 
 private data class BottomItem(val route: String, val label: String)
 
@@ -43,10 +47,13 @@ fun AppNavigation() {
             modifier = Modifier.padding(paddingValues),
         ) {
             composable("today") {
-                PlaceholderScreen(
-                    "Today",
-                    "Dashboard, deadline countdown, next action, timer and daily check-in will live here.",
+                TodayScreen(
+                    onManageDeadlines = { navController.navigate("deadlines") },
+                    onOpenProfiles = { navController.navigate("profiles") },
                 )
+            }
+            composable("deadlines") {
+                DeadlinesScreen(onBack = { navController.popBackStack() })
             }
             composable("subjects") {
                 PlaceholderScreen("Subjects", "Subjects, folders, tags and resources will live here.")
@@ -92,11 +99,15 @@ fun AppNavigation() {
 
 @Composable
 private fun AppBottomBar(navController: NavHostController) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+
     NavigationBar(
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         bottomItems.forEach { item ->
-            val selected = navController.currentBackStackEntry?.destination?.route == item.route
+            val selected = currentRoute == item.route ||
+                (item.route == "today" && currentRoute == "deadlines")
             NavigationBarItem(
                 selected = selected,
                 onClick = {

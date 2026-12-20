@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.util.UUID
@@ -29,6 +30,8 @@ data class StudyProfile(
     val name: String,
     val folderUri: String,
     val createdAt: Long = System.currentTimeMillis(),
+    /** Changes on every folder connect/reconnect so observers can reload the workspace. */
+    val lastConnectedAt: Long = 0L,
 )
 
 /**
@@ -89,6 +92,7 @@ class ProfileRepository(
                 name = requestedName.ifBlank { existing?.name ?: root.name ?: "Study" },
                 folderUri = uri.toString(),
                 createdAt = existing?.createdAt ?: System.currentTimeMillis(),
+                lastConnectedAt = System.currentTimeMillis(),
             )
 
             val config = existing?.copy(name = profile.name)
